@@ -1,6 +1,7 @@
 import numpy as np
 from importlib.resources import files
 from functools import cached_property
+from .references import DATASET_REFERENCES, export_references as _export_references
 
 
 # =============================================================================
@@ -180,6 +181,11 @@ class AccretionSeries:
 		base = np.tile(dm, self.repeats)
 		return np.concatenate([base, dm[:idx]]) / self._normalization
 
+	@property
+	def references(self):
+		"""Citation keys for the publications associated with the accretion timeseries data"""
+		return DATASET_REFERENCES[self.case]
+
 	# Internal methods
 	# -------------------------------------------------------------------------
 	@cached_property
@@ -224,6 +230,11 @@ def secondary(eccentricity:float, n_modes:int=20, n_orbits:int=10, retrograde:bo
 
 def total(eccentricity:float, n_modes:int=20, n_orbits:int=10, retrograde:bool=False):
 	return AccretionSeries(eccentricity, n_modes=n_modes, n_orbits=n_orbits, retrograde=retrograde).total
+
+# -----------------------------------------------------------------------------
+def export_references(filename, acc):
+	"""Export BibTeX references associated with an AccretionSeries object"""
+	return _export_references(filename, acc)
 
 
 # To test script by running the module as a script: python -m binlite.accretion

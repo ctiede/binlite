@@ -3,6 +3,7 @@ from scipy.integrate import quad
 from scipy.optimize import root_scalar
 from .constants import *
 from .accretion import AccretionSeries, Qfit
+from .references import MODEL_REFERENCES, export_references as _export_references
 
 
 # ===================================================================
@@ -60,6 +61,7 @@ class BinaryAlphaDisk:
     secondary_flux_ratio : specific flux ratio of the secondary's minidisk component to the total
     disk_flux_ratio      : specific flux ratio of the outer-disk component to the total
     lensing_boosting_magnification : magnification factor from line of sight Doppler + lensing effects
+    references : gives a tuple of reference keys associated to BibTex entries in citations.bib
 
     """
     def __init__(self, 
@@ -157,6 +159,7 @@ class BinaryAlphaDisk:
         """
         return 1.0 - self.primary_flux_ratio(nu) - self.secondary_flux_ratio(nu)
 
+    # -------------------------------------------------------------------------
     def lensing_boosting_magnification(self, time, fs, lensing=True, boosting=True):
         """calculate magnification factor from lensing+boosting effects
 
@@ -216,6 +219,12 @@ class BinaryAlphaDisk:
         magnification = (1 - fs) * dop1 + fs * dop2 * mlens
         magnification[flip] = (1 - fs) * dop1[flip] * mlens[flip] + fs * dop2[flip]
         return magnification
+
+    # -------------------------------------------------------------------------
+    @property
+    def references(self):
+        """Citation keys for the publications associated with the flux model"""
+        return MODEL_REFERENCES['BinaryAlphaDisk']
 
 
 # Internal methods
@@ -548,6 +557,13 @@ def magnitude_from_flux(specific_flux, zero_point_flux):
     (ndarray) periodic apparent magnitude timeseries with same shape as accretion_series.primary/secondary/total in cgs
     """
     return -2.5 * np.log10(specific_flux / zero_point_flux)
+
+# -----------------------------------------------------------------------------
+def export_references(filename, bad, acc=None):
+    """Export BibTeX references associated with a BinaryAlphaDisk (and optional AccretionSeries)"""
+    if acc is None:
+        return _export_references(filename, bad)
+    return _export_references(filename, acc, bad)
 
 
 # To test script by running the module as a script: python -m binlite.flux

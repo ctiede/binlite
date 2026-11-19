@@ -13,10 +13,14 @@ Notable changes to `binlite` are documented here:
 - [Flux] Corrected the normalized flux series so that each minidisk's accretion variability is normalized by its own mean
 - [Flux] Added separate `lensing` and `boosting` options to the flux-series functions, so these effects to be selected independently
 
+- [Refs] Added a reference registry to connect accretion datasets and flux models to their source publications
+- [Refs] Added a BibTeX database (`citations.bib`) containing entries for the relevant papers and datasets
+
 - [API] Replaced the `lens_boost` argument with separate `lensing` and `boosting` arguments in the flux-series functions
 - [API] Renamed the circumbinary disk method `BinaryAlphaDisk.fnu_disk()` to `BinaryAlphaDisk.fnu_cbd()`
 - [API] Replaced `BinaryAlphaDisk.rin_md` and `BinaryAlphaDisk.rout_md` with component-specific minidisk radii (`rin_md1`, `rin_md2`, `rout_md1`, and `rout_md2`)
 - [API] Removed the redundant `retrograde` argument from `normalized_flux_series()` and `periodic_flux_series()`; the binary orientation is taken from the supplied `AccretionSeries` object
+- [API] Added `export_references()` functions to export BibTeX references associated with `AccretionSeries` and `BinaryAlphaDisk` objects
 
 - [Packaging] Replaced deprecated `pkg_resources` with `importlib.resources` for loading Fourier coefficient data
 - [Packaging] Removed the runtime dependency on `setuptools`

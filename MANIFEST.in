@@ -1,3 +1,4 @@
 include binlite/data/*.dat
+include binlite/citations.bib
 include README.md
 include CHANGELOG.md

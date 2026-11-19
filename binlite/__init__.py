@@ -4,4 +4,5 @@ import sys
 if not '-m' in sys.argv:
 	from .accretion import AccretionSeries
 	from .flux import BinaryAlphaDisk
+    from .references import export_references
 

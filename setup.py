@@ -27,7 +27,7 @@ def setup_package():
         long_description = LONG_DESCRIPTION,
         include_package_data = True,
         packages = find_packages(),
-        package_data = {"binlite": ["data/*.dat"]},
+        package_data = {"binlite": ["data/*.dat", "citations.bib"]},
         license = "MIT",
         platforms = ['Any'],
         url = GIT_URL,
