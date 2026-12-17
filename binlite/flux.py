@@ -8,7 +8,7 @@ from .references import MODEL_REFERENCES, export_references as _export_reference
 
 # ===================================================================
 class BinaryAlphaDisk:
-    """Helper class for generating periodic flux curves from accretion onto eccentric (equal-mass for now) binaries
+    """Helper class for generating periodic flux curves from accretion onto eccentric binaries
 
     Parameters
     ----------
@@ -49,7 +49,10 @@ class BinaryAlphaDisk:
     retrograde (optional, default=False):
         flag for a retrograde configuration
     mass_ratio (optional, default=1.0):
-        secondary-to-primary mass ratio q (0 < q <= 1) [currently does nothing -- placeholder for coming updates]
+        secondary-to-primary mass ratio q (0 < q <= 1)
+    dataset (optional, default='auto'):
+        accretion dataset: 'auto' uses dorazio21 data for mass_ratio=1 and siwek23 data otherwise;
+        'dorazio21' explicitly selects the equal-mass data, and 'siwek23' selects fixed-(q,e) prograde data
 
     Public methods
     --------------
@@ -81,6 +84,7 @@ class BinaryAlphaDisk:
                  geometric_dimming:bool=False,
                  retrograde:bool=False,
                  mass_ratio:float=1.0, # 0 < q < 1; be careful when using with acc. variability because changes iscos/inner boundary temps
+                 dataset:str='auto',
                  ):
         self.q = mass_ratio
         self.p = period_yr * yr2sec
@@ -89,7 +93,7 @@ class BinaryAlphaDisk:
         self.a = _semi_major_axis(self.p, self.m)
         self.ecc = eccentricity
         self.mdot = eddington_ratio * _eddington_accretion_rate(self.m, accretion_efficiency)
-        self.qfac = Qfit(eccentricity, retro=retrograde)
+        self.qfac = Qfit(eccentricity, mass_ratio=mass_ratio, retro=retrograde, dataset=dataset)
         self.dlum = luminosity_distance_pc * pc2cm
         self.m1  = self.m  / (1.0 + self.q)
         self.m2  = self.m1 * self.q
@@ -304,7 +308,6 @@ def normalized_flux_series(frequency:float,
                            geometric_dimming:bool=False,
                            boosting=False,
                            lensing=False,
-                           mass_ratio:float=1.0,
                           ):
     """Generate a periodic flux timeseries at given frequency normalized to the total averaged (in the rest frame) flux
 
@@ -351,8 +354,6 @@ def normalized_flux_series(frequency:float,
         flag to include Doppler boosting magnifications
     lensing (optional, default=False):
         flag to include lensing magnifications
-    mass_ratio (optional, default=1.0):
-        secondary-to-primary mass ratio q (0 < q <= 1); accretion variability is currently calibrated for q=1
 
     Return
     ------
@@ -374,7 +375,8 @@ def normalized_flux_series(frequency:float,
                           spectral_slope_lnln,
                           geometric_dimming,
                           acc.is_retro,
-                          mass_ratio=mass_ratio,
+                          mass_ratio=acc.q,
+                          dataset=acc.dataset,
                         )
     return normalized_flux_series_from_bad(frequency, acc, bad, boosting=boosting, lensing=lensing)
 
@@ -395,7 +397,6 @@ def periodic_flux_series(frequency:float,
                          geometric_dimming:bool=False,
                          boosting=False,
                          lensing=False,
-                         mass_ratio:float=1.0,
                         ):
     """Generate a periodic flux timeseries at given frequency
 
@@ -442,8 +443,6 @@ def periodic_flux_series(frequency:float,
         flag to include Doppler boosting magnifications
     lensing (optional, default=False):
         flag to include lensing magnifications
-    mass_ratio (optional, default=1.0):
-        secondary-to-primary mass ratio q (0 < q <= 1); accretion variability is currently calibrated for q=1
 
     Return
     ------
@@ -465,7 +464,8 @@ def periodic_flux_series(frequency:float,
                           spectral_slope_lnln,
                           geometric_dimming,
                           acc.is_retro,
-                          mass_ratio=mass_ratio,
+                          mass_ratio=acc.q,
+                          dataset=acc.dataset,
                         )
     return bad.fnu_total(frequency) * normalized_flux_series_from_bad(frequency, acc, bad, boosting=boosting, lensing=lensing)
 

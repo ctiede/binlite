@@ -5,10 +5,12 @@ from importlib.resources import files
 # References associated with accretion series datasets
 # =============================================================================
 DATASET_REFERENCES = {
-    'prograde_lump'    : ('DorazioDuffell2021', 'DorazioDuffellTiede2024'),
-    'prograde_nolump'  : ('DorazioDuffell2021', 'DorazioDuffellTiede2024'),
-    'retrograde_beat'  : ('TiedeDorazio2024', 'DorazioDuffellTiede2024'),
-    'retrograde_nobeat': ('TiedeDorazio2024', 'DorazioDuffellTiede2024'),
+    'dorazio21_prograde_lump'    : ('DorazioDuffell2021', 'DorazioDuffellTiede2024'),
+    'dorazio21_prograde_nolump'  : ('DorazioDuffell2021', 'DorazioDuffellTiede2024'),
+    'dorazio21_retrograde_beat'  : ('TiedeDorazio2024', 'DorazioDuffellTiede2024'),
+    'dorazio21_retrograde_nobeat': ('TiedeDorazio2024', 'DorazioDuffellTiede2024'),
+    'siwek23_prograde_lump'      : ('SiwekQdot2023', 'Davies2026'),
+    'siwek23_prograde_nolump'    : ('SiwekQdot2023', 'Davies2026'),
 }
 
 # References associated with flux models
