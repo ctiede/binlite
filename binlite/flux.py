@@ -286,10 +286,7 @@ def time(accretion_series:AccretionSeries, period_yr:float):
     ------
     (ndarray) array of observational time in years with same shape as accretion_series.primary/secondary/total
     """
-    norb = accretion_series.orbits
-    yrs  = norb * period_yr
-    nx   = len(accretion_series.primary)
-    return np.linspace(0., yrs, nx)
+    return accretion_series.time * period_yr
 
 def normalized_flux_series(frequency:float, 
                            accretion_series:AccretionSeries, 

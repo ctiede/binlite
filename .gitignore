@@ -3,4 +3,5 @@ dist/*
 build/*
 dist-archive/*
 binlite.egg-info/*
+.venv/
 
