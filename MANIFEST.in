@@ -1,4 +1,5 @@
 include binlite/data/*.dat
+include binlite/data/siwek2023/qevals.csv
 include binlite/citations.bib
 include README.md
 include CHANGELOG.md
